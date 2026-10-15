@@ -27,7 +27,7 @@ namespace dxvk {
 
     HRESULT EvictManagedTextures(DDrawCommonInterface* commonIntf);
 
-    d3d9::D3DMULTISAMPLE_TYPE GetMultiSampleType(d3d9::D3DFORMAT backBufferFormat) const;
+    d3d9::D3DMULTISAMPLE_TYPE GetMultiSampleType(d3d9::D3DFORMAT backBufferFormat, uint32_t requestedSamples = 4) const;
 
     d3d9::IDirect3D9* GetD3D9Interface() const {
       return m_d3d9Intf.ptr();
