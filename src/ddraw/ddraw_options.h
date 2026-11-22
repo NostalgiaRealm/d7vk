@@ -29,6 +29,10 @@ namespace dxvk {
   struct D3DOptions {
     GraphicsOptions graphics;
 
+    /// D7VK XP: advertise the bump mapping texture formats (V8U8, L6V5U5,
+    /// X8L8V8U8) during D3D7/6 texture format enumeration
+    bool supportBumpFormats = true;
+
     D3DOptions() {};
 
     D3DOptions(const Config& config);

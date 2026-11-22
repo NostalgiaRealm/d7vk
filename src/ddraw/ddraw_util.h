@@ -1302,6 +1302,10 @@ namespace dxvk {
                                   | D3DTEXOPCAPS_SELECTARG2
                                   | D3DTEXOPCAPS_SUBTRACT;
 
+    // D7VK XP: without bump mapping formats the related texture ops are unusable
+    if (unlikely(!options->supportBumpFormats))
+      desc.dwTextureOpCaps &= ~(D3DTEXOPCAPS_BUMPENVMAP | D3DTEXOPCAPS_BUMPENVMAPLUMINANCE);
+
     desc.wMaxTextureBlendStages   = ddrawCaps::MaxTextureBlendStages;
     desc.wMaxSimultaneousTextures = ddrawCaps::MaxSimultaneousTextures;
 
@@ -1563,6 +1567,10 @@ namespace dxvk {
                                    | D3DTEXOPCAPS_SELECTARG1
                                    | D3DTEXOPCAPS_SELECTARG2
                                    | D3DTEXOPCAPS_SUBTRACT;
+
+    // D7VK XP: without bump mapping formats the related texture ops are unusable
+    if (unlikely(!options->supportBumpFormats))
+      desc7.dwTextureOpCaps &= ~(D3DTEXOPCAPS_BUMPENVMAP | D3DTEXOPCAPS_BUMPENVMAPLUMINANCE);
 
     desc7.wMaxTextureBlendStages   = ddrawCaps::MaxTextureBlendStages;
     desc7.wMaxSimultaneousTextures = ddrawCaps::MaxSimultaneousTextures;

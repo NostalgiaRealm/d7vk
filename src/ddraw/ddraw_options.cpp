@@ -76,6 +76,10 @@ namespace dxvk {
     // The common quality setting takes precedence over the legacy FSAA hint.
     if (graphics.msaa >= 0)
       this->emulateFSAA = graphics.msaa ? FSAAEmulation::Forced : FSAAEmulation::Disabled;
+
+    // D7VK XP: engines that match texture formats by bit depth alone can end
+    // up using a bump mapping format for color textures, e.g. RenderWare 3.0x
+    this->supportBumpFormats = config.getOption<bool>("ddraw.supportBumpFormats", true);
   };
 
 }

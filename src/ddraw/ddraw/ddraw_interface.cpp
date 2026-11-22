@@ -430,7 +430,8 @@ namespace dxvk {
       // the proxy passes a NULL surface, which must reach the application
       // as such instead of being wrapped (there is no surface to wrap).
       if (unlikely(attachedSurface.surface == nullptr)) {
-        if (likely(hr == DDENUMRET_OK))
+        // This enumeration only stops on an explicit DDENUMRET_CANCEL
+        if (likely(hr != DDENUMRET_CANCEL))
           hr = lpEnumSurfacesCallback(nullptr, &attachedSurface.desc, lpContext);
 
         continue;

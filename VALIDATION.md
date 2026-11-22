@@ -2,6 +2,23 @@
 
 Validation is limited to **Kao the Kangaroo**, as requested. This is an experimental fork, not a claim of compatibility with every game or rendering pipeline.
 
+## XP 0.2.1
+
+XP 0.2.1 adds the `EnumSurfaces` NULL-surface fix and the `ddraw.supportBumpFormats` option to XP 0.2. All runs below used test build `xp-0.2-1-gd6bebf6fb+` (the final 0.2.1 source), 32-bit, Lutris Wine 11.21 on RADV / Mesa 26.2.7, in a headless `gamescope` session on temporary copies of the games, so nothing was shown on the real desktop.
+
+| Check | Result |
+| --- | --- |
+| Reproducer calling `EnumSurfaces(DDENUMSURFACES_CANBECREATED \| DDENUMSURFACES_MATCH)` through IDirectDraw7, 4 and 1, plus `DOESEXIST`, a cancel after the first entry and a callback returning 2 | XP 0.2 crashes on the first call (NULL read in the `DDraw7Surface` constructor). The 0.2.1 build gives output identical to Wine's own ddraw for every case. |
+| Roller Coaster World (DDraw7/D3D7, RenderWare): 1920×1440×32 set in `data/setup.bin`, Wine `EmulateModeset=Y`, real fullscreen, `d7vk.msaa = 8`, `d7vk.filtering = 16` | No crash. Full-height 4:3 title menu, 1920×1440 X8R8G8B8 with 8-sample attachments, no errors logged. |
+| Roller Coaster World 2, same setup plus `ddraw.supportBumpFormats = False` | No crash. Title menu with correct colours (with the default `True` the menu art shows swapped/wrapped colours, also under Wine's own ddraw). 8-sample attachments, no errors logged. |
+| Kao the Kangaroo, preset settings (2560×1440, MSAA8, AF16) | Menu, save map, level and movement unchanged from XP 0.2; no errors logged. |
+
+Findings that led to the documentation changes: with `d7vk.resolution` set, the automatically enabled `ddraw.backBufferResize` shows only an enlarged part of these menus (huge cursor on a blank background); without it and without mode emulation the menu stays small in one corner, with Wine's own ddraw as well.
+
+### Limits of the 0.2.1 validation
+
+Only the title menus of both Roller Coaster World games were reached; building or riding a coaster (in-game 3D) was not exercised, and the games were not run on the real KDE desktop by this validation. `ddraw.supportBumpFormats = False` was checked only for Roller Coaster World 2 and 1. The x64 build was compiled, not run. No Windows test.
+
 ## XP 0.2 (upstream v2.5 sync)
 
 XP 0.2 replays the fork's changes on upstream D7VK v2.5 (`9fb6a2d50`). The checks below were repeated on that source; the XP 0.1 results further down were obtained on the older base and are kept as history, not as proof for 0.2.

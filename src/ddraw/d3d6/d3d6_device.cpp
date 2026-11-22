@@ -295,20 +295,24 @@ namespace dxvk {
     if (unlikely(hr != D3DENUMRET_OK))
       return D3D_OK;*/
 
-    textureFormat = GetTextureFormat(d3d9::D3DFMT_V8U8);
-    hr = cb(&textureFormat, ctx);
-    if (unlikely(hr != D3DENUMRET_OK))
-      return D3D_OK;
+    // Some engines pick a bump mapping format for regular color textures,
+    // when they match formats by bit depth only (e.g. RenderWare 3.0x)
+    if (d3dOptions->supportBumpFormats) {
+      textureFormat = GetTextureFormat(d3d9::D3DFMT_V8U8);
+      hr = cb(&textureFormat, ctx);
+      if (unlikely(hr != D3DENUMRET_OK))
+        return D3D_OK;
 
-    textureFormat = GetTextureFormat(d3d9::D3DFMT_L6V5U5);
-    hr = cb(&textureFormat, ctx);
-    if (unlikely(hr != D3DENUMRET_OK))
-      return D3D_OK;
+      textureFormat = GetTextureFormat(d3d9::D3DFMT_L6V5U5);
+      hr = cb(&textureFormat, ctx);
+      if (unlikely(hr != D3DENUMRET_OK))
+        return D3D_OK;
 
-    textureFormat = GetTextureFormat(d3d9::D3DFMT_X8L8V8U8);
-    hr = cb(&textureFormat, ctx);
-    if (unlikely(hr != D3DENUMRET_OK))
-      return D3D_OK;
+      textureFormat = GetTextureFormat(d3d9::D3DFMT_X8L8V8U8);
+      hr = cb(&textureFormat, ctx);
+      if (unlikely(hr != D3DENUMRET_OK))
+        return D3D_OK;
+    }
 
     textureFormat = GetTextureFormat(d3d9::D3DFMT_DXT1);
     hr = cb(&textureFormat, ctx);
