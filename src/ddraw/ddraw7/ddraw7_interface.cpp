@@ -387,6 +387,16 @@ namespace dxvk {
     hr = DDENUMRET_OK;
 
     for (auto& attachedSurface : attachedSurfaces) {
+      // DDENUMSURFACES_CANBECREATED enumerates surface descriptions only:
+      // the proxy passes a NULL surface, which must reach the application
+      // as such instead of being wrapped (there is no surface to wrap).
+      if (unlikely(attachedSurface.surface7 == nullptr)) {
+        if (likely(hr == DDENUMRET_OK))
+          hr = lpEnumSurfacesCallback(nullptr, &attachedSurface.desc, lpContext);
+
+        continue;
+      }
+
       if (likely(hr == DDENUMRET_OK)) {
         Com<IDirectDrawSurface7> surface7 = attachedSurface.surface7;
         Com<DDraw7Surface> ddraw7Surface;
