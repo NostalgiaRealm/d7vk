@@ -3,10 +3,13 @@
 Changes specific to this fork. Upstream changes are described in the
 [WinterSnowfall/d7vk releases](https://github.com/WinterSnowfall/d7vk/releases).
 
-## XP 0.2.1
+## XP 0.3
 
-Bug fix release on the same upstream base as XP 0.2 (D7VK v2.5).
+Upstream sync plus fixes. XP 0.2.1 was never released; its changes are part of this version.
 
+- Rebased the fork onto the current upstream D7VK `devel` (`74eb356e1`, 2026-12-09): the D7VK v2.5 release plus the changes made after it, now on DXVK 3.2.1. As before, the fork's commits were replayed on top of upstream instead of merged; XP 0.2 stays available under the `xp-0.2` tag.
+- New upstream options since XP 0.2 include 32-bit mode masking, forced 8-bit mode reporting and an alternate mode ordering. Upstream also adds complete NextLight/NextViewport support, stricter COM and light-structure validation, and no longer reports 24-bit render depth.
+- Graphics overrides ported to the changed upstream code. Upstream renamed the wrapped DirectDraw object member and moved material tracking into its common classes; the fork's display mode, MSAA selection and present-region changes were adapted to that.
 - Fixed a crash in `EnumSurfaces` with `DDENUMSURFACES_CANBECREATED` (IDirectDraw, IDirectDraw2, IDirectDraw4 and IDirectDraw7). For this query the underlying DirectDraw implementation reports surface descriptions with a NULL surface pointer; the wrapper tried to wrap that pointer and dereferenced it. NULL entries are now passed to the application callback unchanged, and, as in Wine, that enumeration only stops when the callback returns `DDENUMRET_CANCEL`. The defect comes from upstream D7VK and is independent of the `d7vk.*` overrides.
 - New option `ddraw.supportBumpFormats` (default `True`). Set it to `False` for D3D6/7 games that pick a bump mapping format (V8U8, L6V5U5, X8L8V8U8) for ordinary color textures and then show wrong texture colors, such as Roller Coaster World 2. With `False` the bump mapping texture operations are no longer reported in the device caps either.
 - Documented that `d7vk.resolution` switches on `ddraw.backBufferResize`, which does not work for games that draw 2D content directly to the back buffer while the display mode is not really changed (typical on Wayland), and what to use instead. See the README.
